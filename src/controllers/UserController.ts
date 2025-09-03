@@ -7,6 +7,45 @@ export class UserController extends BaseController<IUser> {
     super(User);
   }
 
+  /**
+   * @swagger
+   * components:
+   *   schemas:
+   *     UserRegistration:
+   *       type: object
+   *       required:
+   *         - email
+   *         - username
+   *         - password
+   *       properties:
+   *         email:
+   *           type: string
+   *           format: email
+   *           description: User email address
+   *           example: "user@example.com"
+   *         username:
+   *           type: string
+   *           minLength: 3
+   *           maxLength: 30
+   *           description: Unique username
+   *           example: "johndoe"
+   *         password:
+   *           type: string
+   *           minLength: 6
+   *           description: User password
+   *           example: "password123"
+   *         firstName:
+   *           type: string
+   *           maxLength: 50
+   *           description: User first name
+   *           example: "John"
+   *         lastName:
+   *           type: string
+   *           maxLength: 50
+   *           description: User last name
+   *           example: "Doe"
+   */
+
   // Custom method for user registration
   public register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
@@ -48,6 +87,27 @@ export class UserController extends BaseController<IUser> {
       next(error);
     }
   };
+
+  /**
+   * @swagger
+   * components:
+   *   schemas:
+   *     UserLogin:
+   *       type: object
+   *       required:
+   *         - email
+   *         - password
+   *       properties:
+   *         email:
+   *           type: string
+   *           format: email
+   *           description: User email address
+   *           example: "user@example.com"
+   *         password:
+   *           type: string
+   *           description: User password
+   *           example: "password123"
+   */
 
   // Custom method for user login
   public login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {

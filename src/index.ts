@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 import { connectDB } from './config/database';
 import { errorHandler } from './middleware/errorHandler';
 import { notFound } from './middleware/notFound';
+import { setupSwagger } from './config/swagger';
 import routes from './routes';
 
 // Load environment variables
@@ -43,6 +44,9 @@ app.use(compression());
 // Logging middleware
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
+// Setup Swagger documentation
+setupSwagger(app);
+
 // Routes
 app.use('/api', routes);
 
@@ -61,6 +65,7 @@ const startServer = async () => {
     await connectDB();
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT} in ${process.env.NODE_ENV} mode`);
+      console.log(`📚 API Documentation available at http://localhost:${PORT}/api-docs`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);
