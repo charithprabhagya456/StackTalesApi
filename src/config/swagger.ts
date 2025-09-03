@@ -8,7 +8,7 @@ const options = {
     info: {
       title: 'StackTales API',
       version: '1.0.0',
-      description: 'A comprehensive API for managing StackTales application',
+      description: 'A comprehensive API for managing StackTales application with secure password hashing',
       contact: {
         name: 'StackTales Team',
         email: 'support@stacktales.com'
@@ -60,9 +60,9 @@ const options = {
             },
             password: {
               type: 'string',
-              minLength: 6,
-              description: 'User password (will be hashed)',
-              example: 'password123'
+              minLength: 8,
+              description: 'User password (securely hashed with bcrypt)',
+              example: 'SecurePass123!'
             },
             firstName: {
               type: 'string',
@@ -166,6 +166,13 @@ const options = {
             error: {
               type: 'string',
               description: 'Error details'
+            },
+            errors: {
+              type: 'array',
+              items: {
+                type: 'string'
+              },
+              description: 'Validation error details'
             }
           }
         },
@@ -182,7 +189,7 @@ const options = {
             password: {
               type: 'string',
               description: 'User password',
-              example: 'password123'
+              example: 'SecurePass123!'
             }
           }
         },
@@ -205,9 +212,9 @@ const options = {
             },
             password: {
               type: 'string',
-              minLength: 6,
-              description: 'User password',
-              example: 'password123'
+              minLength: 8,
+              description: 'User password (must be at least 8 characters with uppercase, lowercase, number, and special character)',
+              example: 'SecurePass123!'
             },
             firstName: {
               type: 'string',
